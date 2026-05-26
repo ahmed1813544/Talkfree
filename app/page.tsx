@@ -15,7 +15,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-sora font-bold text-gray-900 dark:text-white text-lg">TalkFree.ai</span>
-            <span className="text-dark-muted text-sm">v1.0.0</span>
+            <span  className="text-dark-muted text-sm">v1.0.0</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-dark-muted">
             <Link href="/chat" className="hover:text-gray-900 dark:hover:text-white transition-colors">

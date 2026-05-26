@@ -57,6 +57,11 @@ export async function POST(req) {
     );
   }
 
+  if (!process.env.NVIDIA_API_KEY) {
+    console.error('NVIDIA_API_KEY is missing in environment');
+    return NextResponse.json({ error: 'Server configuration error: API key missing' }, { status: 500 });
+  }
+
   let body;
   try {
     body = await req.json();
@@ -101,7 +106,15 @@ export async function POST(req) {
       },
     });
   } catch (error) {
-    console.error('Chat API error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    console.error('Chat API error:', {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+      type: error.type,
+      body: error.body,
+    });
+    const status = error.status || 500;
+    const message = error.message || 'Internal server error';
+    return NextResponse.json({ error: message }, { status });
   }
 }

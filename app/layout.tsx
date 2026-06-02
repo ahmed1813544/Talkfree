@@ -2,24 +2,65 @@ import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
 import './globals.css';
 
+const siteUrl = 'https://talkfree-tan.vercel.app';
+const siteName = 'TalkFree.ai';
+const title = 'TalkFree.ai - Free AI Chat, No Signup Required';
+const description = 'Chat with AI for free. No signup, no login required. TalkFree.ai is your instant AI assistant.';
+
 export const metadata: Metadata = {
-  title: 'TalkFree.ai — Chat with AI. Free. No signup.',
-  description:
-    'TalkFree.ai is a free AI chat platform. 20 messages per day, no login required. Upgrade to Pro for unlimited messages and top-tier models.',
-  keywords: ['AI chat', 'free AI', 'chatbot', 'GPT', 'Claude', 'no signup', 'TalkFree'],
-  authors: [{ name: 'TalkFree.ai' }],
+  title,
+  description,
+  keywords: [
+    'AI chat',
+    'free AI',
+    'chatbot',
+    'GPT',
+    'Claude',
+    'no signup',
+    'no login',
+    'TalkFree',
+    'free AI chat',
+    'online AI assistant',
+    'AI chatbot free',
+  ],
+  authors: [{ name: siteName }],
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
-    title: 'TalkFree.ai — Chat with AI. Free. No signup.',
-    description: 'Free AI chat. No login. No credit card. 20 messages/day.',
+    title,
+    description,
+    url: siteUrl,
+    siteName,
     type: 'website',
     locale: 'en_US',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: title,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TalkFree.ai',
-    description: 'Chat with AI for free. No signup required.',
+    title,
+    description,
+    images: ['/og-image.png'],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -31,6 +72,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebApplication',
+              name: 'TalkFree.ai',
+              url: 'https://talkfree-tan.vercel.app/',
+              description: 'Free AI chat, no signup required',
+              applicationCategory: 'AIApplication',
+              operatingSystem: 'All',
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+              },
+            }),
+          }}
         />
       </head>
       <body>

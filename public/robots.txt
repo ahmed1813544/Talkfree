@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nvidia-chat.vercel.app/sitemap.xml
+Sitemap: https://talkfree-tan.vercel.app/sitemap.xml
